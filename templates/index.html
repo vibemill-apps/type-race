@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TypeRacer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='game.css') }}">
+</head>
+<body>
+    <div id="game-container">
+        <h1 id="title">TYPE RACER</h1>
+        <div id="score-area">
+            <span id="timer">Time: 0.0s</span>
+            <span id="mistakes">Mistakes: 0</span>
+            <span id="wpm">WPM: 0</span>
+        </div>
+        <canvas id="gameCanvas" width="800" height="300"></canvas>
+        <div id="passage-area">
+            <div id="passage"></div>
+        </div>
+        <div id="leaderboard">
+            <h2>Top 10</h2>
+            <ol id="scores-list">
+                {% for score in scores %}
+                <li>{{ score[0] }} - {{ '%.1f'|format(score[1]) }}s, {{ score[3] }} WPM</li>
+                {% endfor %}
+            </ol>
+        </div>
+        <div id="overlay" class="hidden">
+            <div id="modal">
+                <h2 id="modal-title">Race Complete!</h2>
+                <p id="modal-stats"></p>
+                <label for="name-input">Enter Initials (3 letters):</label>
+                <input type="text" id="name-input" maxlength="3" value="AAA">
+                <button id="submit-btn">Submit Score</button>
+                <button id="restart-btn">Play Again</button>
+            </div>
+        </div>
+    </div>
+    <script src="{{ url_for('static', filename='game.js') }}"></script>
+</body>
+</html>
+<!-- works -->
